@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kolla själv 2026</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#f2f3f1;color:#171817}
+.loading{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}
+.card{max-width:560px;background:white;border:1px solid #d7dad5;border-radius:18px;padding:28px;box-shadow:0 12px 35px rgba(0,0,0,.07)}
+small{color:#686b68}
+</style>
+</head>
+<body>
+<div class="loading"><div class="card"><h1>Kolla själv.</h1><p>Laddar val- och budgetguiden…</p><small>Matte är matte. Politisk matte behöver en källrad.</small></div></div>
+<script>
+(async()=>{
+  try{
+    const files=["payload-01.txt", "payload-02.txt", "payload-03.txt", "payload-04.txt", "payload-05.txt", "payload-06.txt", "payload-07.txt", "payload-08.txt", "payload-09.txt", "payload-10.txt", "payload-11.txt", "payload-12.txt", "payload-13.txt", "payload-14.txt", "payload-15.txt", "payload-16.txt", "payload-17.txt", "payload-18.txt", "payload-19.txt", "payload-20.txt", "payload-21.txt", "payload-22.txt"];
+    const parts=await Promise.all(files.map(f=>fetch(f).then(r=>{if(!r.ok)throw new Error(f);return r.text()})));
+    const b64=parts.join('').trim();
+    const bin=atob(b64);
+    const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    const ds=new DecompressionStream('gzip');
+    const stream=new Blob([bytes]).stream().pipeThrough(ds);
+    const html=await new Response(stream).text();
+    document.open(); document.write(html); document.close();
+  }catch(e){
+    document.body.innerHTML='<div class="loading"><div class="card"><h1>Kunde inte ladda sidan</h1><p>Ladda om sidan. Om problemet kvarstår, kontrollera att alla payload-filer finns i samma mapp.</p></div></div>';
+    console.error(e);
+  }
+})();
+</script>
+</body>
+</html>
