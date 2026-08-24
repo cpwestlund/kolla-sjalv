@@ -312,6 +312,55 @@ input,select{border-color:#d5dce3;border-radius:10px;background:#fff}.inputs{bor
 @media(max-width:980px){.fundingKpis{grid-template-columns:repeat(2,1fr)}.fundingColumns{grid-template-columns:1fr}.ledgerFlow{grid-template-columns:1fr}.ledgerArrow{transform:rotate(90deg);height:24px}.promiseFinanceRow{grid-template-columns:1fr}.fundingTeaser{align-items:flex-start;flex-direction:column}}
 @media(max-width:620px){.wrap{padding:12px}.appHero{padding:25px 20px}.fundingKpis{grid-template-columns:1fr}.fundingHeroCard{padding:17px}.fundingBrand h3{font-size:22px}.fundingHeader h2{font-size:26px}.fundingSelect,.fundingSelect select{width:100%;min-width:0}}
 
+
+
+/* ===== BETA 20: mobile-first sambandskarta ===== */
+.mobileRelationMap,.mobileInputToggle{display:none}
+@media(max-width:720px){
+  body{background:#f4f6f8}
+  .wrap{padding:8px 8px 28px}
+  .appHero{margin-bottom:10px;padding:20px 17px 18px;border-radius:18px}
+  .appHero h1{font-size:42px}
+  .appHero .lead{font-size:14px;line-height:1.45}
+  .heroPromise{gap:5px;margin-top:12px}.heroPromise span{font-size:8.5px;padding:6px 7px}
+  .chooserCard{padding:13px 10px 11px;margin-bottom:9px}
+  .chooserTop{margin-bottom:10px}.chooserTop h2{font-size:20px}.chooserLead,.chooserPills{display:none}
+  .partyRail{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 8px;margin:0;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:none}
+  .partyRail::-webkit-scrollbar{display:none}
+  .partyPick{flex:0 0 82px;min-height:78px;padding:8px 5px;border-radius:12px;scroll-snap-align:start}
+  .partyPick img{width:35px;height:35px}.partyPick[data-party="WR"] img{width:41px;height:41px}.partyPick b{font-size:9px}
+  .layout{display:block}
+  .inputs{position:static;max-height:none;overflow:visible;border-top-width:0;padding:0;margin-bottom:9px;background:transparent;border-color:transparent;box-shadow:none}
+  .mobileInputToggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;border:1px solid #dfe5ea;border-radius:14px;background:#fff;padding:13px 14px;color:#18222e;font:inherit;font-weight:900;box-shadow:0 5px 18px rgba(18,34,50,.04);cursor:pointer}
+  .mobileInputToggle small{font-weight:700;color:#66717c}.mobileInputToggle .chev{font-size:18px;transition:.18s}
+  .inputs.mobile-open .mobileInputToggle .chev{transform:rotate(180deg)}
+  .mobileInputBody{display:none;margin-top:8px;background:#fff;border:1px solid #dfe5ea;border-radius:16px;padding:14px;box-shadow:0 8px 24px rgba(18,34,50,.05)}
+  .inputs.mobile-open .mobileInputBody{display:block}
+  .stack>.card:first-child{position:sticky;top:6px;z-index:40;margin-bottom:8px;padding:0;background:transparent;border:0;box-shadow:none}
+  .tabs.simpleTabs{display:flex;overflow-x:auto;flex-wrap:nowrap;gap:5px;padding:5px;border-radius:13px;scrollbar-width:none;white-space:nowrap}
+  .tabs.simpleTabs::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;padding:9px 10px;font-size:10.5px}.deepNav{flex:0 0 auto}.deepNav label{display:none}.deepNav select{width:118px;font-size:10.5px;padding:8px}
+  .mobileRelationMap{display:block;margin:0 0 9px;padding:0;border-radius:17px;background:#fff;border:1px solid #dfe5ea;box-shadow:0 8px 26px rgba(18,34,50,.055);overflow:hidden}
+  .relationHead{display:flex;align-items:center;gap:10px;padding:13px 14px 11px;background:linear-gradient(135deg,var(--party),var(--party2));color:var(--partyInk)}
+  .relationHead img{width:41px;height:41px;object-fit:contain;border-radius:10px;background:#fff;padding:5px}.relationHead.wr img{padding:0;background:#071425}
+  .relationHead .ey{font-size:8.5px;font-weight:900;letter-spacing:.09em;opacity:.72}.relationHead b{display:block;font-size:17px;line-height:1.05;margin-top:2px}.relationHead small{display:block;font-size:10.5px;opacity:.78;margin-top:4px}
+  .relationBody{padding:9px 12px 11px}
+  .relationStep{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:9px;align-items:start;padding:9px 0;cursor:pointer}
+  .relationStep:not(:last-child):after{content:"";position:absolute;left:13px;top:35px;bottom:-6px;width:2px;background:#e2e7ec}
+  .relationNo{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--partySoft);color:var(--party);font-size:11px;font-weight:950;position:relative;z-index:1;border:1px solid color-mix(in srgb,var(--party) 22%,#dfe5ea)}
+  .relationCopy .ey{font-size:8px;font-weight:900;letter-spacing:.08em;color:#78828c;text-transform:uppercase}.relationCopy b{display:block;font-size:13px;line-height:1.25;margin-top:2px}.relationCopy small{display:block;color:#606b75;font-size:10.5px;line-height:1.4;margin-top:3px}
+  .relationValue{text-align:right;font-size:11px;font-weight:950;white-space:nowrap;padding-top:13px;max-width:88px}
+  .relationHint{margin:3px 12px 11px;padding:9px 10px;border-radius:10px;background:#f6f8fa;color:#66717c;font-size:9.5px;line-height:1.4}
+  .panel{padding:15px 13px;border-radius:16px}.panel h2{font-size:23px;letter-spacing:-.035em}
+  .warning{font-size:11px;line-height:1.45;padding:11px}
+  .overviewGrid{grid-template-columns:1fr}.threeSteps{grid-template-columns:1fr}.plainGrid{grid-template-columns:1fr}
+  .walletPartyGrid{grid-template-columns:1fr}.walletPartyCard{min-height:0}
+  .fundingPanel{padding:14px 12px}.fundingHeader h2{font-size:23px}.fundingHeader .leadText{font-size:12px}.fundingHeroCard{margin-top:10px;border-radius:15px}
+  .fundingKpis{grid-template-columns:1fr 1fr;gap:7px}.fundingKpi{padding:9px}.fundingKpi b{font-size:16px}.fundingKpi small{font-size:9px}
+  .fundingColumns{gap:9px;margin-top:9px}.fundingBlock{padding:12px;border-radius:14px}.fundingRow{padding:9px 0}.fundingRow p{font-size:10.5px}.fundingAmount{font-size:11px}
+  .financeLedger{padding:13px;border-radius:14px}.ledgerFlow{gap:4px}.ledgerArrow{height:18px;font-size:18px}
+  .profileShell{border-radius:16px;padding:15px}.storyCard,.businessBox{border-radius:14px;padding:12px}.compareSummary{padding:10px}.compareSummary li{font-size:11.5px}
+}
+
 </style>
 </head>
 <body>
@@ -420,7 +469,7 @@ input,select{border-color:#d5dce3;border-radius:10px;background:#fff}.inputs{bor
 </div>
 </div>
 </div>
-
+<div id="mobileRelationMap" class="mobileRelationMap" aria-live="polite"></div>
 
 <div id="overview" class="card panel active">
 <div class="kicker">KOLLA SJÄLV • BÖRJA HÄR</div>
@@ -1861,9 +1910,68 @@ function renderCalcResult(x){
  banner.classList.add('show');
  banner.classList.remove('flash'); void banner.offsetWidth; banner.classList.add('flash');
 }
+
+
+// ===== BETA 20: mobile story instead of desktop squeezed onto a phone =====
+function setupMobileInputs(){
+ const inp=document.querySelector('.inputs');
+ if(!inp || inp.querySelector('.mobileInputToggle')) return;
+ const body=document.createElement('div'); body.className='mobileInputBody';
+ while(inp.firstChild) body.appendChild(inp.firstChild);
+ const toggle=document.createElement('button'); toggle.type='button'; toggle.className='mobileInputToggle';
+ toggle.innerHTML='<span><b>Min profil</b><small> · ändra lön, barn, bil, sparande & företag</small></span><span class="chev">⌄</span>';
+ inp.appendChild(toggle); inp.appendChild(body);
+ toggle.addEventListener('click',()=>inp.classList.toggle('mobile-open'));
+ const calc=body.querySelector('#calc'); if(calc)calc.addEventListener('click',()=>inp.classList.remove('mobile-open'));
+}
+function shortFundingPayer(p){
+ if(govPartners.has(p)){
+   const d=(ownTaxDirections[p]||[])[0];
+   return d ? {title:d[0],detail:d[1],value:'vallöfte'} : {title:'Gemensam regeringsbas',detail:'Ingen komplett separat skattetabell för partiet.',value:'delvis'};
+ }
+ const plus=fundingRowsFor(p,true), minus=fundingRowsFor(p,false);
+ if(plus.length){const r=plus[0];return {title:r.title,detail:r.text||'Största registrerade intäktsökningen.',value:mdkr(r.val)};}
+ if(minus.length){const r=minus[0];return {title:r.title+' sänks',detail:r.text||'Största registrerade intäktsminskningen.',value:mdkr(r.val)};}
+ return {title:'Ingen ny skatt bokad',detail:p==='WR'?'Första steget finansieras med lägre utgifter.':'Ingen tydlig individuell skattehöjning i modellen.',value:'—'};
+}
+function shortPriority(p){
+ const bd=budgetDeltaForParty(p);
+ if(!bd){
+   const pr=partyStory[p]?.priorities||[];
+   return {title:pr[0]||'Egna vallöften',detail:pr.slice(1,3).join(' · ')||'Se partiprofilen för prioriteringar.',value:'profil'};
+ }
+ const adds=spendingRowsFor(p,true), cuts=spendingRowsFor(p,false);
+ if(adds.length){const a=adds[0];return {title:a.name,detail:cuts.length?`Störst upp. Störst ned: ${cuts[0].name}.`:'Största registrerade satsningen.',value:mdkr(a.d)};}
+ if(cuts.length){const a=cuts[0];return {title:a.name,detail:'Största registrerade nedprioriteringen.',value:mdkr(a.d)};}
+ return {title:'Ingen nettosatsning',detail:'Inga större områdesskillnader i detta steg.',value:'—'};
+}
+function renderMobileRelationMap(){
+ const box=$('mobileRelationMap'); if(!box)return;
+ const p=window._currentParty||$('profileParty')?.value||'M', x=inputs(), bd=budgetDeltaForParty(p), w=walletPromiseForParty(x,p);
+ const payer=shortFundingPayer(p), pri=shortPriority(p);
+ let stateTitle,stateDetail,stateValue;
+ if(bd){
+   stateTitle=bd.inc>=0?'Staten tar in mer':'Staten tar in mindre';
+   stateDetail=`Utgifter ${mdkr(bd.exp)} · saldo ${mdkr(bd.saldo)} mot regeringens bas.`;
+   stateValue=mdkr(bd.inc);
+ }else{
+   stateTitle='Gemensam budgetbas'; stateDetail='M/KD/L/SD delar statsbudgetbas; egna vallöften redovisas separat.'; stateValue='2026';
+ }
+ const walletTitle=w.rows.some(r=>r.val!==null)?(w.total===0?'Ingen direkt träff just nu':(w.total>0?'Mer i direkt plånbok':'Mindre i direkt plånbok')):'Ingen exakt individformel';
+ const walletDetail=w.unknown?`${w.unknown} relevant${w.unknown===1?' post':'a poster'} saknar exakt individformel.`:'Alla registrerade träffar i profilen är räknade.';
+ const walletValue=w.rows.some(r=>r.val!==null)?`${w.total>0?'+':''}${kr(w.total)}/mån`:'ej exakt';
+ box.innerHTML=`<div class="relationHead ${p==='WR'?'wr':''}"><img src="${partyLogos[p]}" alt=""><div><div class="ey">SAMBANDET • ${profileNames[p].toUpperCase()}</div><b>Följ politiken från beslut till effekt</b><small>Tryck på ett steg för att se underlaget.</small></div></div><div class="relationBody">
+ <div class="relationStep" data-relgo="funding"><span class="relationNo">1</span><div class="relationCopy"><div class="ey">VEM BETALAR / FÅR LÄTTNAD</div><b>${payer.title}</b><small>${payer.detail}</small></div><div class="relationValue">${payer.value}</div></div>
+ <div class="relationStep" data-relgo="funding"><span class="relationNo">2</span><div class="relationCopy"><div class="ey">STATENS KASSA</div><b>${stateTitle}</b><small>${stateDetail}</small></div><div class="relationValue">${stateValue}</div></div>
+ <div class="relationStep" data-relgo="funding"><span class="relationNo">3</span><div class="relationCopy"><div class="ey">VAD PRIORITERAS</div><b>${pri.title}</b><small>${pri.detail}</small></div><div class="relationValue">${pri.value}</div></div>
+ <div class="relationStep" data-relgo="wallet"><span class="relationNo">4</span><div class="relationCopy"><div class="ey">VAD BETYDER DET FÖR DIG?</div><b>${walletTitle}</b><small>${walletDetail}</small></div><div class="relationValue">${walletValue}</div></div>
+ </div><div class="relationHint"><b>Viktigt:</b> skatter är normalt inte öronmärkta. Kedjan visar sambandet i budgeten — inte att just en viss skattekrona går till en viss satsning.</div>`;
+ box.querySelectorAll('[data-relgo]').forEach(el=>el.addEventListener('click',()=>activatePanel(el.dataset.relgo)));
+}
+
 function run(userTriggered=false){
  const x=inputs();
- const w=renderWallet(x);renderProfile();renderFunding();renderJobTax();renderBudget(x);renderState();renderSociety();renderQuality();renderPromises();renderSources();renderOverview();
+ const w=renderWallet(x);renderProfile();renderFunding();renderJobTax();renderBudget(x);renderState();renderSociety();renderQuality();renderPromises();renderSources();renderOverview();renderMobileRelationMap();
  lastSummary=summaryText(x,w);
  const stamp=new Date().toLocaleTimeString("sv-SE",{hour:"2-digit",minute:"2-digit"});
  if(userTriggered){
@@ -1890,6 +1998,7 @@ function selectMainParty(p,{openProfile=false}={}){
  renderProfile();
  renderFunding();
  renderOverview();
+ renderMobileRelationMap();
  if(openProfile) activatePanel('profile');
 }
 $("overviewParty").addEventListener("change",()=>selectMainParty($("overviewParty").value));
@@ -1914,8 +2023,10 @@ $("copy").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(lastSummary);$("copy").textContent="Kopierat ✓";setTimeout(()=>$("copy").textContent="Kopiera min sammanfattning",1600)}
  catch(e){alert(lastSummary)}
 });
+setupMobileInputs();
 run(false);
 window._currentParty=$('profileParty').value;
+renderMobileRelationMap();
 window._lastProfileParty=$('profileParty').value;
 </script>
 </body>
