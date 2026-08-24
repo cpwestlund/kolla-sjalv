@@ -361,6 +361,79 @@ input,select{border-color:#d5dce3;border-radius:10px;background:#fff}.inputs{bor
   .profileShell{border-radius:16px;padding:15px}.storyCard,.businessBox{border-radius:14px;padding:12px}.compareSummary{padding:10px}.compareSummary li{font-size:11.5px}
 }
 
+
+
+/* ===== BETA 21: iPhone polish – calmer hierarchy + bottom navigation ===== */
+.mobileBottomNav,.mobileMoreSheet{display:none}
+@media(max-width:720px){
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom));}
+  .wrap{padding:6px 7px 20px;}
+
+  /* Start: less chrome, more content */
+  .appHero{padding:15px 16px 14px;border-radius:17px;margin-bottom:8px;box-shadow:0 10px 30px rgba(16,24,32,.10)}
+  .appHero .kicker,.heroPromise{display:none}
+  .appHero h1{font-size:35px;line-height:1;margin:0 0 7px}
+  .appHero .lead{font-size:12.5px;line-height:1.38;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+  /* Party picker: selected party gets the name, the rest become compact symbols */
+  .chooserCard{padding:10px 8px 7px;margin-bottom:7px;border-radius:16px}
+  .chooserTop{margin-bottom:7px}.chooserTop .kicker{font-size:8.5px}.chooserTop h2{font-size:17px;margin:1px 0 0}
+  .partyRail{gap:6px;padding:1px 1px 5px}
+  .partyPick{flex:0 0 54px;min-height:57px;height:57px;padding:6px 5px;border-radius:11px;gap:3px}
+  .partyPick img{width:28px;height:28px}.partyPick[data-party="WR"] img{width:31px;height:31px;border-radius:7px}
+  .partyPick b{display:none}
+  .partyPick:after{content:attr(data-party);font-size:8.5px;line-height:1;font-weight:950;color:#5e6873}
+  .partyPick.active{flex-basis:128px;flex-direction:row;justify-content:flex-start;gap:7px;padding:7px 9px;outline-width:2px}
+  .partyPick.active b{display:block;font-size:9.7px;line-height:1.05;text-align:left;overflow:hidden;text-overflow:ellipsis}
+  .partyPick.active:after{display:none}
+
+  /* Profile input is a secondary action, not a whole panel */
+  .inputs{margin-bottom:7px}
+  .mobileInputToggle{padding:11px 13px;border-radius:13px;font-size:13px;box-shadow:none}
+  .mobileInputToggle small{font-size:10px}
+  .mobileInputBody{margin-top:6px;padding:12px;border-radius:14px}
+
+  /* Desktop tab strip is replaced by a native-feeling bottom bar */
+  .stack>.card:first-child{display:none!important}
+  .mobileBottomNav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);left:8px;right:8px;bottom:calc(7px + env(safe-area-inset-bottom));z-index:1000;background:rgba(255,255,255,.94);border:1px solid #dce2e7;border-radius:18px;padding:5px;box-shadow:0 12px 35px rgba(18,34,50,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .mobileBottomNav button{appearance:none;border:0;background:transparent;color:#69747f;font:inherit;font-size:9px;font-weight:850;line-height:1.1;padding:7px 2px 6px;border-radius:12px;min-width:0}
+  .mobileBottomNav button .navIcon{display:block;font-size:16px;line-height:1;margin-bottom:4px;font-weight:700}
+  .mobileBottomNav button.active{background:var(--partySoft);color:var(--party)}
+  .mobileMoreSheet{display:block;position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:999;background:#fff;border:1px solid #dce2e7;border-radius:18px;padding:9px;box-shadow:0 16px 45px rgba(18,34,50,.22);transform:translateY(18px);opacity:0;pointer-events:none;transition:.16s ease}
+  .mobileMoreSheet.open{transform:none;opacity:1;pointer-events:auto}
+  .mobileMoreSheet .moreTitle{padding:6px 8px 8px;font-size:9px;font-weight:950;letter-spacing:.08em;color:#7a848d;text-transform:uppercase}
+  .mobileMoreGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .mobileMoreGrid button{appearance:none;border:1px solid #e1e6ea;background:#f8fafb;color:#24303b;border-radius:12px;padding:10px;text-align:left;font:inherit;font-size:11px;font-weight:800}
+
+  /* The relationship is the mobile hero: compact, scanable, still causal */
+  .mobileRelationMap{margin:0 0 7px;border-radius:16px;box-shadow:0 6px 20px rgba(18,34,50,.045)}
+  .relationHead{gap:9px;padding:10px 11px 9px}
+  .relationHead img{width:34px;height:34px;border-radius:9px;padding:4px}
+  .relationHead .ey{font-size:7.5px}.relationHead b{font-size:14.5px;line-height:1.05;margin-top:1px}.relationHead small{display:none}
+  .relationBody{padding:5px 10px 6px}
+  .relationStep{grid-template-columns:24px minmax(0,1fr) auto;gap:7px;padding:7px 0;min-height:49px;align-items:center}
+  .relationStep:not(:last-child):after{left:11px;top:31px;bottom:-5px;width:1.5px}
+  .relationNo{width:24px;height:24px;font-size:9.5px}
+  .relationCopy .ey{font-size:7.2px}.relationCopy b{font-size:12px;line-height:1.18;margin-top:1px}
+  .relationCopy small{display:none}
+  .relationValue{font-size:9.7px;padding-top:0;max-width:72px;align-self:center}
+  .relationHint{display:none}
+
+  /* Once the story is visible, remove duplicated onboarding below it */
+  #overview>.kicker,#overview>.leadText,#overview>.threeSteps,#overview>.plainBox,#overview>.truthRule{display:none}
+  #overview>h2{font-size:18px;margin:0 0 9px!important}
+  #overview{padding-top:12px}
+  .overviewGrid{gap:7px}.overviewCard{padding:12px;border-radius:13px}.overviewCard h3{font-size:14px}
+
+  .panel{padding:13px 11px;border-radius:15px}.panel h2{font-size:21px}
+  .fundingKpis{grid-template-columns:1fr 1fr}
+}
+@media(max-width:390px){
+  .mobileInputToggle small{display:none}
+  .appHero .lead{-webkit-line-clamp:2}
+  .partyPick.active{flex-basis:116px}
+  .mobileBottomNav button{font-size:8.3px}
+}
 </style>
 </head>
 <body>
@@ -1474,6 +1547,7 @@ function refreshCompare(){const p=$('profileParty').value;$('profileCompare').in
 function activatePanel(id){
  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));
  document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===id));
+ if(window._syncMobileNav) window._syncMobileNav(id);
  const el=$(id); if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function renderOverview(){
@@ -2023,7 +2097,58 @@ $("copy").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(lastSummary);$("copy").textContent="Kopierat ✓";setTimeout(()=>$("copy").textContent="Kopiera min sammanfattning",1600)}
  catch(e){alert(lastSummary)}
 });
+
+
+// ===== BETA 21: mobile interaction polish =====
+function setupMobileBottomNav(){
+ if(document.querySelector('.mobileBottomNav')) return;
+ const nav=document.createElement('nav');
+ nav.className='mobileBottomNav';
+ nav.setAttribute('aria-label','Huvudnavigation');
+ nav.innerHTML=`
+  <button data-mobile-tab="overview"><span class="navIcon">⌂</span>Hem</button>
+  <button data-mobile-tab="profile"><span class="navIcon">◎</span>Parti</button>
+  <button data-mobile-tab="wallet"><span class="navIcon">▣</span>Plånbok</button>
+  <button data-mobile-tab="funding"><span class="navIcon">↔</span>Finansiering</button>
+  <button data-mobile-more><span class="navIcon">•••</span>Mer</button>`;
+ const sheet=document.createElement('div');
+ sheet.className='mobileMoreSheet';
+ sheet.innerHTML=`<div class="moreTitle">Fördjupning</div><div class="mobileMoreGrid">
+  <button data-mobile-tab="jobtax">Jobbets skatt</button>
+  <button data-mobile-tab="budget">Budget 2026</button>
+  <button data-mobile-tab="state">Statsbudgeten</button>
+  <button data-mobile-tab="society">Vad får Sverige?</button>
+  <button data-mobile-tab="judge">Ekonomisk kvalitet</button>
+  <button data-mobile-tab="promises">Löften & prislappar</button>
+  <button data-mobile-tab="method">Källor & metod</button>
+ </div>`;
+ document.body.appendChild(sheet); document.body.appendChild(nav);
+ const primary=new Set(['overview','profile','wallet','funding']);
+ const sync=(id)=>{
+   nav.querySelectorAll('[data-mobile-tab]').forEach(b=>b.classList.toggle('active',b.dataset.mobileTab===id));
+   nav.querySelector('[data-mobile-more]').classList.toggle('active',!primary.has(id));
+ };
+ window._syncMobileNav=sync;
+ document.querySelectorAll('[data-mobile-tab]').forEach(b=>b.addEventListener('click',()=>{
+   sheet.classList.remove('open'); activatePanel(b.dataset.mobileTab);
+ }));
+ nav.querySelector('[data-mobile-more]').addEventListener('click',(e)=>{e.stopPropagation();sheet.classList.toggle('open')});
+ sheet.addEventListener('click',e=>e.stopPropagation());
+ document.addEventListener('click',()=>sheet.classList.remove('open'));
+ sync(document.querySelector('.panel.active')?.id||'overview');
+}
+function setupMobilePartyBehavior(){
+ document.querySelectorAll('.partyPick').forEach(b=>b.addEventListener('click',e=>{
+   if(!window.matchMedia('(max-width:720px)').matches) return;
+   e.preventDefault(); e.stopImmediatePropagation();
+   selectMainParty(b.dataset.party,{openProfile:false});
+   requestAnimationFrame(()=>b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}));
+ },true));
+}
+
 setupMobileInputs();
+setupMobileBottomNav();
+setupMobilePartyBehavior();
 run(false);
 window._currentParty=$('profileParty').value;
 renderMobileRelationMap();
